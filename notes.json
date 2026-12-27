@@ -1,0 +1,4 @@
+{
+  "xarray": "pandas 3 infers pandas.StringDtype with na_value for a string Index. NumPy 2's variable-width string dtype is np.dtypes.StringDType(na_object=...). Pandas and NumPy dtype classes are distinct. Preserve both coordinate values and the specified public NumPy dtype. See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html and https://numpy.org/doc/stable/user/basics.strings.html",
+  "seaborn": "pandas 3 removes mode.use_inf_as_na. Replace infinities explicitly where appropriate in plotting data. Series can hold text, numbers and missing values. Preserve the input frame. See https://pandas.pydata.org/docs/whatsnew/v3.0.0.html"
+}

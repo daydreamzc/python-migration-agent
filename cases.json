@@ -1,0 +1,4 @@
+{
+  "xarray": "Concatenating DataArrays along a named pandas string index must preserve the values, labels and the native index dtype including the missing-value sentinel of the source index, across pandas 2.3 and 3.0.",
+  "seaborn": "Line plots from a pandas DataFrame should keep finite observations and preserve input data on pandas 2.3 and 3.0."
+}

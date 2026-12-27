@@ -1,0 +1,60 @@
+[
+  {
+    "id": "pd3-strings",
+    "title": "pandas 3 默认字符串 dtype",
+    "target": "3.0.0",
+    "terms": "StringDtype string index dtype object na_value is_string_dtype xarray DTypePromotionError isdtype",
+    "url": "https://pandas.pydata.org/pandas-docs/version/3.0/user_guide/migration-3-strings.html",
+    "text": "pandas 3 默认对字符串列和索引推断字符串扩展类型。检查旧代码中假定字符串列必定是 NumPy object dtype 的分支。字符串扩展类型的缺失值需单独处理，转换前后应核对值、缺失标记和公开 dtype 约定。"
+  },
+  {
+    "id": "np22-strings",
+    "title": "NumPy 2 可变长度字符串",
+    "target": "3.0.0",
+    "terms": "numpy np StringDType np.dtypes.StringDType StringDtype na_object na_value concat concatenate NumPy Array",
+    "url": "https://numpy.org/doc/2.2/user/basics.strings.html",
+    "text": "NumPy 的可变长度字符串类型具有可选 na_object；它与 pandas 扩展 dtype 是不同的类型。调用 NumPy API 前检查输入 dtype，并在使用 StringDType 时显式考虑缺失对象。"
+  },
+  {
+    "id": "pd3-inf-option",
+    "title": "pandas 3 移除 mode.use_inf_as_na",
+    "target": "3.0.0",
+    "terms": "mode.use_inf_as_na use_inf_as_na OptionError No such keys inf isfinite seaborn plotting lineplot",
+    "url": "https://pandas.pydata.org/pandas-docs/version/3.0/whatsnew/v3.0.0.html#removal-of-prior-version-deprecations",
+    "text": "pandas 3 移除了全局选项 mode.use_inf_as_na。需要按缺失值处理无穷时，应在相应数据处理步骤显式转换。验证时应覆盖文本、数值与已有缺失值，并检查调用者输入是否保持不变。"
+  },
+  {
+    "id": "pd3-errors-ignore",
+    "title": "pandas 3 移除转换函数的 errors=ignore",
+    "target": "3.0.0",
+    "terms": "errors ignore errors=ignore to_numeric to_timedelta to_datetime convert coercion ValueError pandas_datareader",
+    "url": "https://pandas.pydata.org/pandas-docs/version/3.0/whatsnew/v3.0.0.html#removal-of-prior-version-deprecations",
+    "text": "pandas 3 移除了 to_datetime、to_timedelta 和 to_numeric 的 errors=ignore。迁移时要明确遇到不可转换输入的行为，并用代表性输入验证旧行为。"
+  },
+  {
+    "id": "pd3-offset-aliases",
+    "title": "pandas 3 月末、季末和年末偏移别名",
+    "target": "3.0.0",
+    "terms": "resample frequency offset alias Invalid frequency M ME Q QE Y YE period QuantStats",
+    "url": "https://pandas.pydata.org/pandas-docs/version/3.0/whatsnew/v3.0.0.html#enforced-deprecation-of-aliases-m-q-y-etc-in-favour-of-me-qe-ye-etc-for-offsets",
+    "text": "旧月末、季末、年末偏移别名在 pandas 3 发生变更。迁移 resample 或日期范围调用时，核对调用实际接受的偏移语义，并测试边界日期。"
+  },
+  {
+    "id": "pd3-cow",
+    "title": "pandas 3 Copy-on-Write 与更新行为",
+    "target": "3.0.0",
+    "terms": "copy-on-write copy on write chained assignment ChainedAssignmentError inplace mutate parent view",
+    "url": "https://pandas.pydata.org/pandas-docs/version/3.0/user_guide/copy_on_write.html",
+    "text": "pandas 3 的 Copy-on-Write 影响从 Series 或 DataFrame 派生对象后的修改传播。用测试区分修改原对象和修改副本两种预期，特别是链式赋值和选择列后的就地操作。"
+  },
+  {
+    "id": "packaging22-legacy",
+    "title": "packaging 22 删除 LegacyVersion 与 LegacySpecifier",
+    "dependency": "packaging",
+    "source": "21.3",
+    "target": "22.0",
+    "terms": "LegacyVersion LegacySpecifier ImportError packaging.version Version parse InvalidVersion release version label",
+    "url": "https://packaging.pypa.io/en/stable/changelog.html",
+    "text": "packaging 22 删除了此前弃用的 LegacyVersion 和 LegacySpecifier。需要处理符合 PEP 440 的版本号时，可使用 Version 或相应公开解析接口，并验证排序和输出格式。Version 对非法版本会抛出 InvalidVersion，因此不能假定它与旧 LegacyVersion 对任意字符串的行为完全一致。迁移应明确业务接受的输入范围，用项目原有测试复核。"
+  }
+]

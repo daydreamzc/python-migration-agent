@@ -1,0 +1,21 @@
+[
+  {"query":"OptionError mode.use_inf_as_na No such keys seaborn", "relevant":["pd3-inf-option"]},
+  {"query":"升级以后绘图无法处理正负无穷值，原来的全局缺失选项不见了", "relevant":["pd3-inf-option"]},
+  {"query":"How do I keep infinite plot observations from changing missing-value behavior after the upgrade?", "relevant":["pd3-inf-option"]},
+  {"query":"StringDtype na_value object index xarray dtype", "relevant":["pd3-strings"]},
+  {"query":"Previously text columns were object arrays; now they are extension arrays and missing sentinels differ", "relevant":["pd3-strings"]},
+  {"query":"文本列的类型推断变了，旧代码认为所有字符串索引都是object类型", "relevant":["pd3-strings"]},
+  {"query":"numpy StringDType na_object concatenate", "relevant":["np22-strings"]},
+  {"query":"可变长度文本数组的缺失对象应该如何配置，和pandas的扩展类型一样吗", "relevant":["np22-strings"]},
+  {"query":"to_numeric errors=ignore removed", "relevant":["pd3-errors-ignore"]},
+  {"query":"Some cells cannot be converted to numbers; the old behavior kept those cells instead of raising", "relevant":["pd3-errors-ignore"]},
+  {"query":"转换数字和日期时，遇到非法输入还想保持升级前的处理方式", "relevant":["pd3-errors-ignore"]},
+  {"query":"Invalid frequency resample M ME Q QE Y YE", "relevant":["pd3-offset-aliases"]},
+  {"query":"Monthly aggregation no longer accepts the old end-of-month frequency name", "relevant":["pd3-offset-aliases"]},
+  {"query":"按月末季度末汇总的日期频率别名升级后不再被接受", "relevant":["pd3-offset-aliases"]},
+  {"query":"ChainedAssignmentError copy-on-write inplace", "relevant":["pd3-cow"]},
+  {"query":"Updating a selected column no longer changes its parent dataframe", "relevant":["pd3-cow"]},
+  {"query":"从表格选出一列后原地修改，为什么原表没有随之更新", "relevant":["pd3-cow"]},
+  {"query":"LegacyVersion removed packaging 22.0", "relevant":["packaging22-legacy"], "versions":{"dependency":"packaging","source_version":"21.3","target_version":"22.0"}},
+  {"query":"版本字符串解析旧类已被删除，应该如何迁移有效版本号的解析", "relevant":["packaging22-legacy"], "versions":{"dependency":"packaging","source_version":"21.3","target_version":"22.0"}}
+]

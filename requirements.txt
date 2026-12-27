@@ -1,0 +1,5 @@
+langgraph==1.0.10
+mcp==1.30.0
+packaging>=24
+starlette>=0.52,<2
+uvicorn>=0.34,<1

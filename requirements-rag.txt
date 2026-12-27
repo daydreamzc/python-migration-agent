@@ -1,0 +1,5 @@
+# Optional CPU embedding service. The Agent controller remains standard-library only for RAG.
+torch>=2.4,<3
+transformers>=4.46,<5
+safetensors>=0.4
+huggingface-hub>=0.26,<1

@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+.data/
+.migration/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+artifacts/
+rag_runtime.json
+models/
+fixtures/*
+!fixtures/repository-demo/

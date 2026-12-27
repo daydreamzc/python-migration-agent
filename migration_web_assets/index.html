@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Python 依赖迁移 Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/migration.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav"><span class="mark" aria-hidden="true">↗</span><strong>Python 依赖迁移 Agent</strong><span class="local">本地工作台</span></div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>这次依赖升级<br>会让哪些测试失败？</h1>
+      <p>提交源码和升级目标。Agent 对比新旧版本的测试结果，调查新增失败，并交付可独立复验的补丁。</p>
+    </section>
+    <div class="columns">
+      <section class="panel">
+        <form id="migration">
+          <div class="field-head"><label for="question">迁移需求</label><button type="button" class="quiet" id="example">填入本机示例</button></div>
+          <textarea id="question" maxlength="2000" placeholder="检查 D:\projects\my-project，将 pandas 从 2.3.3 升级到 3.0.0，修复发现的回归。"></textarea>
+          <details id="options">
+            <summary>填写或修正任务参数</summary>
+            <div class="parameters">
+              <label class="wide">仓库地址或本地源码目录<input id="source" autocomplete="off" placeholder="https://github.com/OWNER/REPO"></label>
+              <label class="wide">Python 依赖名<input id="dependency" autocomplete="off" placeholder="pandas"></label>
+              <label>原版本<input id="old" autocomplete="off" placeholder="2.3.3"></label>
+              <label>目标版本<input id="new" autocomplete="off" placeholder="3.0.0"></label>
+              <label class="wide">资料检索方式<select id="retrieval"><option value="">按知识库配置</option><option value="bm25">关键词检索</option><option value="vector">语义向量检索</option><option value="hybrid">混合检索</option></select></label>
+              <label class="wide"><span><input id="team" type="checkbox"> 启用独立审查 Agent</span><small>修复完成后审查源码，有具体问题时退回修改。</small></label>
+            </div>
+          </details>
+          <div class="form-footer"><button id="submit" type="submit">开始迁移排查 <span aria-hidden="true">→</span></button><p>需要 Docker Linux 引擎和项目已有的 pytest 测试。</p></div>
+          <p class="error" id="error" role="alert" hidden></p>
+        </form>
+      </section>
+      <aside class="panel workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">任务进度</h2>
+        <p id="status" role="status" aria-live="polite">等待提交任务</p>
+        <button id="resume" type="button" hidden>恢复中断任务</button>
+        <ol id="steps">
+          <li data-stage="source">准备源码</li>
+          <li data-stage="build_old">构建双版本环境</li>
+          <li data-stage="baseline">比较原有测试</li>
+          <li data-stage="repair">Agent 调查与修复</li>
+          <li data-stage="verify">独立验收补丁</li>
+        </ol>
+      </aside>
+    </div>
+    <section id="result" class="panel report" aria-labelledby="result-title" hidden>
+      <div class="report-head"><h2 id="result-title">任务结果</h2><span id="result-status" class="pill"></span></div>
+      <p id="task" class="task"></p>
+      <p id="result-text"></p>
+      <div id="tests"></div>
+      <details id="agent-details" hidden><summary>资料检索与协作审查</summary><ul id="agent-summary"></ul></details>
+      <div id="findings" hidden><h3>发现的回归</h3><ul id="regressions"></ul></div>
+      <details id="patch-details" hidden><summary>预览源码补丁</summary><pre id="patch"></pre></details>
+      <div id="files" class="files"></div>
+    </section>
+  </main>
+</body>
+</html>
