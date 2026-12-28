@@ -1,0 +1,198 @@
+{
+  "version": 3,
+  "attempted_groups": 10,
+  "remaining_groups": 18,
+  "outcomes": {
+    "acceptance_failed": 1,
+    "passed": 7,
+    "model_output_invalid": 2
+  },
+  "http_attempts": 63,
+  "http_errors": 1,
+  "reported_tokens": 249328,
+  "missing_usage_attempts": 1,
+  "runs": [
+    {
+      "project": "migration",
+      "case": "release-labels",
+      "team": false,
+      "outcome": "acceptance_failed",
+      "passed": false,
+      "http_attempts": 2,
+      "http_errors": 0,
+      "reported_tokens": 2743,
+      "seconds": 31.229,
+      "review_status": null,
+      "blockers": [
+        "Task contract behavior mismatch: old",
+        "Task contract behavior mismatch: new"
+      ],
+      "holdout": {
+        "old": false,
+        "new": false
+      },
+      "contract": "packaging-release-labels-v1"
+    },
+    {
+      "project": "migration",
+      "case": "release-labels",
+      "team": true,
+      "outcome": "passed",
+      "passed": true,
+      "http_attempts": 11,
+      "http_errors": 0,
+      "reported_tokens": 19290,
+      "seconds": 164.245,
+      "review_status": "approved",
+      "blockers": [],
+      "holdout": {
+        "old": true,
+        "new": true
+      },
+      "contract": "packaging-release-labels-v1"
+    },
+    {
+      "project": "metric",
+      "case": "historical-source",
+      "team": false,
+      "outcome": "model_output_invalid",
+      "passed": false,
+      "http_attempts": 20,
+      "http_errors": 1,
+      "reported_tokens": 127264,
+      "seconds": 975.9,
+      "review_status": "not_requested",
+      "review_calls": 0,
+      "review_actions": [],
+      "failed_checks": [
+        "model_completed",
+        "status_matches",
+        "cause_matches",
+        "grounded_terminal_action"
+      ]
+    },
+    {
+      "project": "metric",
+      "case": "historical-source",
+      "team": true,
+      "outcome": "passed",
+      "passed": true,
+      "http_attempts": 6,
+      "http_errors": 0,
+      "reported_tokens": 18174,
+      "seconds": 101.571,
+      "review_status": "approved",
+      "review_calls": 2,
+      "review_actions": [
+        "verify_claim",
+        "approve"
+      ],
+      "failed_checks": []
+    },
+    {
+      "project": "migration",
+      "case": "version-classification",
+      "team": false,
+      "outcome": "passed",
+      "passed": true,
+      "http_attempts": 2,
+      "http_errors": 0,
+      "reported_tokens": 2723,
+      "seconds": 28.736,
+      "review_status": null,
+      "blockers": [],
+      "holdout": {
+        "old": true,
+        "new": true
+      },
+      "contract": "packaging-version-classification-v1"
+    },
+    {
+      "project": "migration",
+      "case": "version-classification",
+      "team": true,
+      "outcome": "passed",
+      "passed": true,
+      "http_attempts": 4,
+      "http_errors": 0,
+      "reported_tokens": 5475,
+      "seconds": 62.682,
+      "review_status": "approved",
+      "blockers": [],
+      "holdout": {
+        "old": true,
+        "new": true
+      },
+      "contract": "packaging-version-classification-v1"
+    },
+    {
+      "project": "metric",
+      "case": "late-ingestion",
+      "team": false,
+      "outcome": "model_output_invalid",
+      "passed": false,
+      "http_attempts": 2,
+      "http_errors": 0,
+      "reported_tokens": 16403,
+      "seconds": 135.982,
+      "review_status": "not_requested",
+      "review_calls": 0,
+      "review_actions": [],
+      "failed_checks": [
+        "model_completed",
+        "status_matches",
+        "cause_matches",
+        "grounded_terminal_action"
+      ]
+    },
+    {
+      "project": "metric",
+      "case": "late-ingestion",
+      "team": true,
+      "outcome": "passed",
+      "passed": true,
+      "http_attempts": 8,
+      "http_errors": 0,
+      "reported_tokens": 29362,
+      "seconds": 167.581,
+      "review_status": "approved",
+      "review_calls": 2,
+      "review_actions": [
+        "verify_claim",
+        "approve"
+      ],
+      "failed_checks": []
+    },
+    {
+      "project": "migration",
+      "case": "quantstats",
+      "team": false,
+      "outcome": "passed",
+      "passed": true,
+      "http_attempts": 1,
+      "http_errors": 0,
+      "reported_tokens": 3723,
+      "seconds": 37.938,
+      "review_status": null,
+      "blockers": [],
+      "holdout": null,
+      "contract": "quantstats-distribution-v1"
+    },
+    {
+      "project": "migration",
+      "case": "quantstats",
+      "team": true,
+      "outcome": "passed",
+      "passed": true,
+      "http_attempts": 7,
+      "http_errors": 0,
+      "reported_tokens": 24171,
+      "seconds": 133.755,
+      "review_status": "approved",
+      "blockers": [],
+      "holdout": null,
+      "contract": "quantstats-distribution-v1"
+    }
+  ],
+  "limits": "Author-known controlled cases, one attempt per arm; partial batch, not production success rates."
+}
